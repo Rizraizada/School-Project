@@ -31,11 +31,19 @@ const Slider = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  useEffect(() => {
+    if (images.length > 0 && currentIndex >= images.length) {
+      setCurrentIndex(0);
+    }
+  }, [images.length, currentIndex]);
+
   const handleNext = () => {
+    if (!images.length) return;
     setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
   };
 
   const handlePrev = () => {
+    if (!images.length) return;
     setCurrentIndex(
       (prevIndex) => (prevIndex - 1 + images.length) % images.length
     );
@@ -69,23 +77,36 @@ const Slider = () => {
         </div>
 
         {/* Slider Navigation */}
-        <button className={styles.prev} onClick={handlePrev}>
+        <button
+          type="button"
+          className={styles.prev}
+          onClick={handlePrev}
+          aria-label="Previous slide"
+        >
           &#10094;
         </button>
-        <button className={styles.next} onClick={handleNext}>
+        <button
+          type="button"
+          className={styles.next}
+          onClick={handleNext}
+          aria-label="Next slide"
+        >
           &#10095;
         </button>
 
         {/* Dots for slider navigation */}
         <div className={styles.dots}>
           {images.map((_, idx) => (
-            <span
+            <button
+              type="button"
               key={idx}
               className={`${styles.dot} ${
                 currentIndex === idx ? styles.active : ""
               }`}
               onClick={() => setCurrentIndex(idx)}
-            ></span>
+              aria-label={`Go to slide ${idx + 1}`}
+              aria-current={currentIndex === idx ? "true" : "false"}
+            />
           ))}
         </div>
       </div>

@@ -2,16 +2,21 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 3rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
     background: linear-gradient(135deg, #f0f4ff 0%, #e6eeff 100%);
     position: relative;
     overflow: hidden;
     min-height: 400px;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    flex-wrap: wrap;
 }
 
 .award-text {
-    width: 34%;
-    margin-left: 135px;
+    width: auto;
+    flex: 1;
+    min-width: 260px;
+    max-width: 480px;
+    margin-left: 0;
     position: relative;
     z-index: 2;
 }
@@ -40,7 +45,7 @@
 }
 
 .award-title {
-    font-size: 2.8rem;
+    font-size: clamp(1.8rem, 2.6vw, 2.8rem);
     font-weight: bold;
     margin-bottom: 1.5rem;
     color: #1a365d;
@@ -61,7 +66,7 @@
 .award-description {
     color: #4a5568;
     line-height: 1.8;
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
 }
 
 .award-medal {
@@ -78,7 +83,7 @@
 }
 
 .medal-container img {
-    height: 24rem;
+    height: clamp(10rem, 22vw, 24rem);
     object-fit: contain;
     filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
 }
@@ -96,7 +101,9 @@
 }
 
 .award-carousel {
-    width: 45%;
+    width: auto;
+    flex: 1.2;
+    min-width: 280px;
     position: relative;
     z-index: 2;
 }
@@ -110,7 +117,7 @@
 
 .carousel-image {
     width: 100%;
-    height: 400px;
+    height: clamp(260px, 32vw, 400px);
     object-fit: cover;
     transform: scale(1);
     transition: transform 0.3s ease;
@@ -131,8 +138,8 @@
 
 .carousel-text {
     position: absolute;
-    bottom: 90px;
-    left: 30px;
+    bottom: clamp(60px, 8vw, 90px);
+    left: clamp(16px, 3vw, 30px);
     color: white;
     z-index: 2;
 }
@@ -225,16 +232,7 @@
 /* Responsive Design */
 @media (max-width: 1280px) {
     .award-text {
-        width: 40%;
-        margin-left: 50px;
-    }
-    
-    .award-title {
-        font-size: 2.4rem;
-    }
-    
-    .medal-container img {
-        height: 20rem;
+        max-width: 520px;
     }
 }
 
@@ -246,8 +244,8 @@
     }
     
     .award-text {
-        width: 90%;
-        margin: 0 auto 3rem;
+        max-width: 90%;
+        margin: 0 auto 1.5rem;
     }
     
     .award-title::after {
@@ -263,24 +261,16 @@
     }
     
     .medal-container img {
-        height: 16rem;
+        height: clamp(10rem, 24vw, 16rem);
     }
     
     .award-carousel {
-        width: 90%;
+        width: 100%;
         margin: 0 auto;
     }
 }
 
 @media (max-width: 768px) {
-    .award-title {
-        font-size: 2rem;
-    }
-    
-    .carousel-image {
-        height: 300px;
-    }
-    
     .school-initial {
         font-size: 1.6rem;
     }
@@ -293,14 +283,6 @@
 @media (max-width: 480px) {
     .award-presentation {
         padding: 1rem;
-    }
-    
-    .medal-container img {
-        height: 12rem;
-    }
-    
-    .carousel-image {
-        height: 250px;
     }
     
     .carousel-text {

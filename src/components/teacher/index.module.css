@@ -12,6 +12,7 @@
     display: flex;
     gap: 1.5rem;
     animation: scroll-left 20s linear infinite;
+    width: calc(200%); /* Ensures a smooth transition */
   }
   
   /* Individual Slider Items */
@@ -25,6 +26,8 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     cursor: pointer;
+    text-decoration: none;
+    color: inherit;
   }
   
   .sliderItem:hover {
@@ -70,15 +73,14 @@
     }
   }
   
-  .sliderTrack {
-    animation: scroll-left 20s linear infinite;
-    display: flex;
-    width: calc(200%); /* Ensures a smooth transition */
-  }
-  
   /* Pause animation on hover */
   .sliderTrack:hover {
     animation-play-state: paused;
+  }
+
+  .sliderItem:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 4px;
   }
   
   /* Responsive Design */
@@ -133,6 +135,12 @@
   
     .sliderTrack {
       gap: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sliderTrack {
+      animation: none;
     }
   }
   

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import BASE_URL from "@/components/config/apiConfig";
 import styles from "./index.module.css";
 
@@ -22,28 +23,26 @@ const TeacherSlider = () => {
     fetchTeachers();
   }, []);
 
-  const handleTeacherClick = () => {
-    window.location.href = "/teachersAndStaff";
-  };
-
   return (
     <div className={styles.sliderContainer}>
       <div className={styles.sliderTrack}>
         {/* Render items twice to enable the train effect */}
         {teachers.concat(teachers).map((teacher, index) => (
-          <div
-            key={index}
+          <Link
+            key={`${teacher.id || teacher.username || index}-${index}`}
+            href="/teachersAndStaff"
             className={styles.sliderItem}
-            onClick={handleTeacherClick}
+            aria-label={`See teacher profile for ${teacher.full_name || "teacher"}`}
           >
             <img
               src={`${BASE_URL}/uploads/${teacher.image}`}
               alt={teacher.full_name || "Teacher"}
               className={styles.teacherImage}
+              loading="lazy"
             />
             <h3 className={styles.teacherName}>{teacher.full_name}</h3>
             <p className={styles.teacherPosition}>{teacher.position}</p>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

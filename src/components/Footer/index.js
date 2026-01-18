@@ -63,7 +63,12 @@ const Footer = () => {
         <p className={styles.motto}>"জ্ঞানই শক্তি"</p>
       </div>
       {showScroll && (
-        <button className={styles.scrollTopButton} onClick={scrollToTop}>
+        <button
+          type="button"
+          className={styles.scrollTopButton}
+          onClick={scrollToTop}
+          aria-label="Scroll to top"
+        >
           ↑
         </button>
       )}

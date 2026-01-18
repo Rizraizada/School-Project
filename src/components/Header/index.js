@@ -15,12 +15,46 @@ import styles from "./index.module.css";
 import Link from "next/link";
 import BASE_URL from "../config/apiConfig";
 
+const NAV_ITEMS = [
+  { key: "home", href: "/", icon: FaHome, label: "Home" },
+  {
+    key: "teachersandstaff",
+    href: "/teachersAndStaff",
+    icon: FaUsers,
+    label: "শিক্ষক ও কর্মচারী",
+  },
+  {
+    key: "committeemembers",
+    href: "/committee-members",
+    icon: FaUsers,
+    label: "কমিটির সদস্যবৃন্দ",
+  },
+  { key: "gallery", href: "/gallery", icon: FaAward, label: "গ্যালারি" },
+  { key: "notice", href: "/notice", icon: FaNewspaper, label: "নোটিশ" },
+  { key: "contact", href: "/contact", icon: FaInfoCircle, label: "যোগাযোগ" },
+];
+
+const DROPDOWN_CONTENT = {
+  home: [
+    { label: "প্রধান শিক্ষকের বার্তা", href: "/home/principal-message" },
+    {
+      label: "সহকারী প্রধান শিক্ষকের বার্তা",
+      href: "/home/assistant-head-message",
+    },
+    { label: "চেয়ারম্যানের বার্তা", href: "/home/chairman-message" },
+    { label: "লগইন", href: "/login" },
+  ],
+  teachersandstaff: [{ label: "শিক্ষকগণ", href: "/teachersAndStaff" }],
+  committeemembers: [{ label: "কমিটির সদস্যবৃন্দ", href: "/committee-members" }],
+  contact: [{ label: "যোগাযোগ", href: "/contact" }],
+  notice: [{ label: "ফলাফল ও নোটিশ", href: "/notice" }],
+};
+
 const Header = () => {
   const router = useRouter();
   const [activeDropdowns, setActiveDropdowns] = useState({});
   const [isSideMenuOpen, setIsSideMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [notices, setNotices] = useState([]); // State to hold notices
   const [latestNotice, setLatestNotice] = useState(""); // State to hold the latest notice content
 
   useEffect(() => {
@@ -31,7 +65,6 @@ const Header = () => {
         const sortedData = data.sort(
           (a, b) => new Date(b.date) - new Date(a.date)
         );
-        setNotices(sortedData);
         if (sortedData.length > 0) {
           // Get the first 20 words of the latest notice content
           const content = sortedData[0].content;
@@ -61,26 +94,11 @@ const Header = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const isActive = (href) => router.pathname === href;
-
-  const dropdownContent = {
-    home: [
-      { label: "প্রধান শিক্ষকের বার্তা", href: "/home/principal-message" },
-      { label: "সহকারী প্রধান শিক্ষকের বার্তা", href: "/home/assistant-head-message" },
-      { label: "চেয়ারম্যানের বার্তা", href: "/home/chairman-message" },
-      { label: "লগইন", href: "/login" },
-
-    ],
-    teachersandstaff: [
-      { label: "শিক্ষকগণ", href: "/teachersandstaff/teachers" },
-    ],
-    committeemembers: [
-      { label: "কমিটির সদস্যবৃন্দ", href: "/committee-members" },
-    ],
-    contact: [{ label: "যোগাযোগ", href: "/contact" }],
-    notice: [
-      { label: "ফলাফল ও নোটিশ", href: "/notice/results" },
-    ],
+  const isActive = (href) => {
+    if (href === "/") {
+      return router.pathname === "/";
+    }
+    return router.pathname === href || router.pathname.startsWith(`${href}/`);
   };
 
   const toggleSideMenu = () => {
@@ -88,39 +106,42 @@ const Header = () => {
     setActiveDropdowns({});
   };
 
-  const toggleDropdown = (label) => {
-    const normalizedLabel = label.toLowerCase().replace(/\s+/g, "");
+  const toggleDropdown = (dropdownKey) => {
     setActiveDropdowns((prev) => ({
       ...Object.fromEntries(Object.keys(prev).map((key) => [key, false])),
-      [normalizedLabel]: !prev[normalizedLabel],
+      [dropdownKey]: !prev[dropdownKey],
     }));
   };
 
-  const NavItem = ({ href, icon: Icon, label }) => {
-    const normalizedLabel = label.toLowerCase().replace(/\s+/g, "");
-    const isDropdownActive = activeDropdowns[normalizedLabel];
+  const NavItem = ({ href, icon: Icon, label, itemKey }) => {
+    const isDropdownActive = activeDropdowns[itemKey];
+    const hasDropdown = Boolean(DROPDOWN_CONTENT[itemKey]);
+    const dropdownId = `dropdown-${itemKey}`;
 
     return (
       <div className={styles.navItemContainer}>
-        <Link
-          href={href}
-          className={`${styles.navItem} ${isActive(href) ? styles.active : ""}`}
-          onClick={() =>
-            isMobile &&
-            dropdownContent[normalizedLabel] &&
-            toggleDropdown(label)
-          }
-        >
-          <Icon size={20} />
-          <span>{label}</span>
+        <div className={styles.navItemRow}>
+          <Link
+            href={href}
+            className={`${styles.navItem} ${isActive(href) ? styles.active : ""}`}
+            aria-current={isActive(href) ? "page" : undefined}
+            onClick={() => isMobile && setIsSideMenuOpen(false)}
+          >
+            <Icon size={20} />
+            <span>{label}</span>
+          </Link>
 
-          {dropdownContent[normalizedLabel] && isMobile && (
+          {hasDropdown && isMobile && (
             <button
+              type="button"
               className={styles.dropdownToggle}
+              aria-label={`${label} submenu`}
+              aria-expanded={Boolean(isDropdownActive)}
+              aria-controls={dropdownId}
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                toggleDropdown(label);
+                toggleDropdown(itemKey);
               }}
             >
               {isDropdownActive ? (
@@ -130,17 +151,19 @@ const Header = () => {
               )}
             </button>
           )}
-        </Link>
+        </div>
 
-        {dropdownContent[normalizedLabel] && (
+        {hasDropdown && (
           <div
+            id={dropdownId}
             className={`${styles.dropdown} ${
               isMobile && isDropdownActive ? styles.mobileDropdown : ""
             } ${!isMobile ? styles.desktopDropdown : ""}`}
+            aria-hidden={isMobile ? !isDropdownActive : undefined}
           >
-            {dropdownContent[normalizedLabel].map((item, index) => (
+            {DROPDOWN_CONTENT[itemKey].map((item) => (
               <Link
-                key={index}
+                key={item.href}
                 href={item.href}
                 className={styles.dropdownItem}
                 onClick={() => isMobile && setIsSideMenuOpen(false)}
@@ -172,12 +195,23 @@ const Header = () => {
         </div>
 
         {isMobile && (
-          <button className={styles.menuToggle} onClick={toggleSideMenu}>
+          <button
+            type="button"
+            className={styles.menuToggle}
+            onClick={toggleSideMenu}
+            aria-label="Toggle navigation"
+            aria-expanded={isSideMenuOpen}
+            aria-controls="primary-navigation"
+          >
             {isSideMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
           </button>
         )}
 
-        <nav className={`${styles.nav} ${isSideMenuOpen ? styles.open : ""}`}>
+        <nav
+          id="primary-navigation"
+          className={`${styles.nav} ${isSideMenuOpen ? styles.open : ""}`}
+          aria-label="Primary"
+        >
           {isMobile && (
             <div className={styles.mobileNav}>
               <div className={styles.mobileSidebarLogo}>
@@ -186,20 +220,15 @@ const Header = () => {
             </div>
           )}
 
-          <NavItem href="/" icon={FaHome} label="Home" />
-          <NavItem
-            href="/teachersAndStaff"
-            icon={FaUsers}
-            label="শিক্ষক ও কর্মচারী"
-          />
-          <NavItem
-            href="/committee-members"
-            icon={FaUsers}
-            label="কমিটির সদস্যবৃন্দ"
-          />
-          <NavItem href="/gallery" icon={FaAward} label="গ্যালারি" />
-          <NavItem href="/notice" icon={FaNewspaper} label="নোটিশ" />
-          <NavItem href="/contact" icon={FaInfoCircle} label="যোগাযোগ" />
+          {NAV_ITEMS.map((item) => (
+            <NavItem
+              key={item.key}
+              href={item.href}
+              icon={item.icon}
+              label={item.label}
+              itemKey={item.key}
+            />
+          ))}
         </nav>
 
         <div className={styles.noticeBar}>

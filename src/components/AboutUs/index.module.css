@@ -1,10 +1,12 @@
 .container {
-  padding: 0 50px 20px;
+  padding: clamp(1.5rem, 4vw, 3rem);
   font-family: 'Roboto', sans-serif;
   background-color: azure;
   opacity: 0;
   transform: translateY(20px);
   transition: all 0.6s ease-out;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .container.visible {
@@ -19,7 +21,7 @@
 }
 
 .subtitle {
-  font-size: 1.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
   font-weight: 800;
   background: linear-gradient(45deg, #1a237e 30%, #0d47a1 90%);
   -webkit-background-clip: text;
@@ -27,7 +29,7 @@
   margin-bottom: 1rem;
   position: relative;
   animation: slideDown 0.8s ease-out forwards;
-  
+  line-height: 1.3;
 }
 
 .welcomeText {
@@ -38,7 +40,7 @@
 }
 
 .tagline {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   color: #546e7a;
   margin-top: -1rem;
   animation: fadeIn 1s ease-out 0.5s forwards;
@@ -49,6 +51,7 @@
   display: flex;
   gap: 4rem;
   margin-top: 2rem;
+  flex-wrap: wrap;
 }
 
 .leftSection {
@@ -61,11 +64,12 @@
   margin-bottom: 2rem;
   position: relative;
   z-index: 1;
+  flex-wrap: wrap;
 }
 
 .tab {
-  padding: 1rem 2rem;
-  font-size: 1.1rem;
+  padding: 0.75rem 1.5rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
   border: none;
   background: white;
   color: #455a64;
@@ -98,7 +102,7 @@
   padding: 2rem;
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  min-height: 400px;
+  min-height: clamp(280px, 40vw, 400px);
 }
 
 .fadeIn {
@@ -134,12 +138,14 @@
   display: flex;
   gap: 2rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .missionImage {
   flex: 1;
   border-radius: 12px;
   overflow: hidden;
+  min-width: 240px;
 }
 
 .missionImage img {
@@ -179,12 +185,14 @@
   display: flex;
   gap: 2rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .infoImage {
   flex: 1;
   border-radius: 12px;
   overflow: hidden;
+  min-width: 240px;
 }
 
 .infoImage img {
@@ -262,6 +270,7 @@
   flex-direction: column;
   gap: 2rem;
   height: 100%; /* Ensure full height */
+  min-width: 260px;
 }
 
 .principalSection {
@@ -295,6 +304,7 @@
   border-radius: 50%;
   margin-bottom: 1rem;
   border: 4px solid #f5f7fa;
+  object-fit: cover;
 }
 
 .designation {
@@ -344,14 +354,6 @@
   .schoolInfo {
     width: 100%;
   }
-  
-  .subtitle {
-    font-size: 2.8rem;
-  }
-  .subtitle {
-    margin-top: -40px;
-    
-  }
 }
 
 @media (max-width: 768px) {
@@ -371,38 +373,17 @@
     flex-direction: column;
   }
   
-  
-  .subtitle {
-    font-size: 2.2rem;
-  }
-  
   .valueGrid {
     grid-template-columns: 1fr;
-  }
-  .subtitle {
-    margin-top: -40px;
-    
   }
 }
 
 @media (max-width: 480px) {
-  .container {
-    padding: 1rem;
-  }
-  
-  .subtitle {
-    font-size: 1.8rem;
-  }
-  
   .statCard {
     padding: 1rem;
   }
   
   .statNumber {
     font-size: 2rem;
-  }
-  .subtitle {
-    margin-top: -40px;
-    
   }
 }
